@@ -1,0 +1,48 @@
+/* Custom Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.carousel-item img {
+    height: 400px;
+    object-fit: cover;
+}
+
+.card {
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.navbar-brand img {
+    margin-right: 10px;
+}
+
+.dropdown-menu {
+    display: none; /* Awalnya tersembunyi */
+    position: absolute;
+    right: 0;
+    z-index: 1000;
+}
+
+.dropdown-menu.show {
+    display: block; /* Muncul saat aktif */
+}
+
+.navbar-nav .dropdown-menu {
+    position: absolute;
+}
+
+.chart-container {
+        position: relative;
+        width: 100%;
+        min-height: 300px;
+    }
+    
+    canvas {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+    }
