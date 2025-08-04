@@ -115,10 +115,13 @@ class AdminController extends Controller
     }
 
     public function berita()
-    {
-        $berita = Berita::latest()->paginate(10);
-        return view('admin.berita.index', compact('berita'));
-    }
+{
+    $berita = Berita::with('user')
+                ->latest()
+                ->paginate(10);
+                
+    return view('admin.berita.index', compact('berita'));
+}
 
     public function createBerita()
     {

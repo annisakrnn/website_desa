@@ -18,26 +18,26 @@ class AuthController extends Controller
     }
 
     public function login(Request $request)
-    {
-        $credentials = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required',
-        ]);
+{
+    $credentials = $request->validate([
+        'email' => ['required', 'email'],
+        'password' => ['required'],
+    ]);
 
-        if (Auth::attempt($credentials, $request->remember)) {
-            $request->session()->regenerate();
-            
-            if (auth()->user()->isAdmin()) {
-                return redirect()->intended(route('admin.dashboard'));
-            }
-            
-            return redirect()->intended(route('home'));
+    if (Auth::attempt($credentials, $request->remember)) {
+        $request->session()->regenerate();
+
+        if (auth()->user()->isAdmin()) {
+            return redirect()->intended(route('admin.dashboard'));
         }
 
-        return back()->withErrors([
-            'email' => 'Email atau password salah.',
-        ]);
+        return redirect()->intended(route('home'));
     }
+
+    return back()->withErrors([
+        'email' => 'Email atau password salah.',
+    ])->onlyInput('email');
+}
 
     public function logout(Request $request)
     {
@@ -64,7 +64,7 @@ class AuthController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'role' => 'user',
+            'role' => 'admin',
         ]);
 
         event(new Registered($user));
